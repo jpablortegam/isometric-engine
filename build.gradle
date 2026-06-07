@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.jetbrains:annotations:26.0.2'
+}
+
+javafx {
+    version = '22'
+    modules = [
+        'javafx.controls',
+        'javafx.graphics',
+        'javafx.base'
+    ]
+}
+
+application {
+    mainClass.set(providers.gradleProperty('mainClass').orElse('com.example.engine.Bootstrap'))
+    applicationDefaultJvmArgs = [
+        '--enable-native-access=javafx.graphics',
+        '-Xms512m',
+        '-Xmx4g',
+        '-XX:+UseZGC',
+        '-XX:ZAllocationSpikeTolerance=2.0',
+        '-XX:+ZGenerational',
+        '-XX:SoftMaxHeapSize=2g',
+        '-XX:+AlwaysPreTouch'
+    ]
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+    }
+}
